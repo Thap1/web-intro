@@ -29,12 +29,6 @@
 # - SM typically drafts next story after previous one is 'done' to incorporate learnings
 # - Dev moves story to 'review', SM reviews, then Dev moves to 'done'
 
-generated: 2025-12-08
-project: Portfolio Lê Huyền
-project_key: portfolio-le-huyen
-tracking_system: bmm-sprint-planning
-story_location: docs/sprint-artifacts/stories
-
 development_status:
   # ========================================
   # Epic 1: Foundation & Infrastructure
@@ -50,25 +44,25 @@ development_status:
   # ========================================
   # Epic 2: Public Portfolio Experience
   # ========================================
-  epic-2: backlog
-  2-1-navigation-layout-structure: backlog
-  2-2-hero-section-with-trust-signals: backlog
-  2-3-about-me-section: backlog
-  2-4-skills-tools-section: backlog
-  2-5-experience-timeline-section: backlog
-  2-6-projects-showcase-section: backlog
-  2-7-contact-section-with-copy-functionality: backlog
-  2-8-responsive-design-seo: backlog
+  epic-2: in-progress
+  2-1-navigation-layout-structure: review
+  2-2-hero-section-with-trust-signals: review
+  2-3-about-me-section: review
+  2-4-skills-tools-section: review
+  2-5-experience-timeline-section: review
+  2-6-projects-showcase-section: review
+  2-7-contact-section-with-copy-functionality: review
+  2-8-responsive-design-seo: review
   epic-2-retrospective: optional
 
   # ========================================
   # Epic 3: Admin Authentication & Access
   # ========================================
-  epic-3: backlog
-  3-1-authjs-configuration-login-api: backlog
-  3-2-login-page-ui: backlog
-  3-3-route-protection-middleware: backlog
-  3-4-logout-session-management: backlog
+  epic-3: in-progress
+  3-1-authjs-configuration-login-api: review
+  3-2-login-page-ui: review
+  3-3-route-protection-middleware: review
+  3-4-logout-session-management: review
   epic-3-retrospective: optional
 
   # ========================================

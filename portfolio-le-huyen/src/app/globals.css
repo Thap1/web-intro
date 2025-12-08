@@ -80,6 +80,10 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -88,5 +92,10 @@
   /* Focus states for accessibility */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Section scroll offset for sticky nav */
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 }

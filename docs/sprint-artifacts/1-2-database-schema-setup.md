@@ -1,6 +1,6 @@
 # Story 1.2: Database Schema Setup
 
-**Status:** ready-for-dev
+**Status:** Ready for Review
 **Epic:** 1 - Foundation & Infrastructure
 **Story Key:** 1-2-database-schema-setup
 **Created:** 2025-12-08
@@ -22,97 +22,97 @@ so that **I have type-safe database access for all portfolio content**.
 **Given** the project is initialized (Story 1.1 completed)
 **When** I install and configure Prisma
 **Then**:
-- [ ] Prisma 7.0.0+ is installed as dependency
-- [ ] `prisma/schema.prisma` file is created
-- [ ] PostgreSQL provider is configured
-- [ ] `DATABASE_URL` environment variable is documented
+- [x] Prisma 7.0.0+ is installed as dependency
+- [x] `prisma/schema.prisma` file is created
+- [x] PostgreSQL provider is configured
+- [x] `DATABASE_URL` environment variable is documented
 
 ### AC2: Data Models Definition
 **Given** Prisma is installed
 **When** I define the schema
 **Then** the following models are created in `prisma/schema.prisma`:
-- [ ] `About` model (id, content, updatedAt)
-- [ ] `Skill` model (id, name, category, proficiency, order, createdAt)
-- [ ] `Experience` model (id, company, role, startDate, endDate, description, order, createdAt)
-- [ ] `Project` model (id, title, description, technologies[], outcomes, githubUrl, liveUrl, imageUrl, featured, order, createdAt)
-- [ ] `Contact` model (id, email, phone, linkedin, github, twitter, updatedAt)
-- [ ] `User` model (id, email, password, name, createdAt)
+- [x] `About` model (id, content, updatedAt)
+- [x] `Skill` model (id, name, category, proficiency, order, createdAt)
+- [x] `Experience` model (id, company, role, startDate, endDate, description, order, createdAt)
+- [x] `Project` model (id, title, description, technologies[], outcomes, githubUrl, liveUrl, imageUrl, featured, order, createdAt)
+- [x] `Contact` model (id, email, phone, linkedin, github, twitter, updatedAt)
+- [x] `User` model (id, email, password, name, createdAt)
 
 ### AC3: Prisma Client Setup
 **Given** the schema is defined
 **When** I generate Prisma client
 **Then**:
-- [ ] `src/lib/prisma.ts` singleton client is created
-- [ ] Prisma client is properly typed
-- [ ] Hot-reload compatible (development mode singleton pattern)
+- [x] `src/lib/prisma.ts` singleton client is created
+- [x] Prisma client is properly typed
+- [x] Hot-reload compatible (development mode singleton pattern)
 
 ### AC4: Database Migration
 **Given** the schema and client are ready
 **When** I run migration
 **Then**:
-- [ ] Initial migration is generated: `prisma/migrations/`
-- [ ] Migration applies successfully to PostgreSQL
-- [ ] All tables are created with correct columns
+- [ ] Initial migration is generated: `prisma/migrations/` *(Pending: requires DATABASE_URL)*
+- [ ] Migration applies successfully to PostgreSQL *(Pending: requires database connection)*
+- [ ] All tables are created with correct columns *(Pending: requires database connection)*
 
 ### AC5: Seed Data
 **Given** the database schema is migrated
 **When** I run the seed script
 **Then**:
-- [ ] `prisma/seed.ts` creates realistic sample data for Lê Huyền
-- [ ] About section has sample introduction
-- [ ] Skills include: Testing Tools, Languages, Frameworks categories
-- [ ] Experience has 2-3 sample entries
-- [ ] Projects have 2-3 sample entries with technologies
-- [ ] Contact has sample email, phone, social links
-- [ ] User has admin credentials (hashed password)
+- [x] `prisma/seed.ts` creates realistic sample data for Lê Huyền
+- [x] About section has sample introduction
+- [x] Skills include: Testing Tools, Languages, Frameworks categories
+- [x] Experience has 2-3 sample entries
+- [x] Projects have 2-3 sample entries with technologies
+- [x] Contact has sample email, phone, social links
+- [x] User has admin credentials (hashed password)
 
 ---
 
 ## Tasks / Subtasks
 
-- [ ] **Task 1: Install Prisma** (AC: #1)
-  - [ ] 1.1 Run `npm install prisma --save-dev`
-  - [ ] 1.2 Run `npm install @prisma/client`
-  - [ ] 1.3 Run `npx prisma init --datasource-provider postgresql`
-  - [ ] 1.4 Verify `prisma/schema.prisma` created
-  - [ ] 1.5 Update `.env` with `DATABASE_URL` placeholder
-  - [ ] 1.6 Update `.env.example` with `DATABASE_URL` template
+- [x] **Task 1: Install Prisma** (AC: #1)
+  - [x] 1.1 Run `npm install prisma --save-dev`
+  - [x] 1.2 Run `npm install @prisma/client`
+  - [x] 1.3 Run `npx prisma init --datasource-provider postgresql`
+  - [x] 1.4 Verify `prisma/schema.prisma` created
+  - [x] 1.5 Update `.env` with `DATABASE_URL` placeholder
+  - [x] 1.6 Update `.env.example` with `DATABASE_URL` template
 
-- [ ] **Task 2: Define Prisma Schema** (AC: #2)
-  - [ ] 2.1 Define `About` model
-  - [ ] 2.2 Define `Skill` model with category enum option
-  - [ ] 2.3 Define `Experience` model with nullable endDate
-  - [ ] 2.4 Define `Project` model with technologies array
-  - [ ] 2.5 Define `Contact` model
-  - [ ] 2.6 Define `User` model with unique email
+- [x] **Task 2: Define Prisma Schema** (AC: #2)
+  - [x] 2.1 Define `About` model
+  - [x] 2.2 Define `Skill` model with category enum option
+  - [x] 2.3 Define `Experience` model with nullable endDate
+  - [x] 2.4 Define `Project` model with technologies array
+  - [x] 2.5 Define `Contact` model
+  - [x] 2.6 Define `User` model with unique email
 
-- [ ] **Task 3: Create Prisma Client Singleton** (AC: #3)
-  - [ ] 3.1 Create `src/lib/prisma.ts`
-  - [ ] 3.2 Implement singleton pattern for development hot-reload
-  - [ ] 3.3 Export typed PrismaClient instance
+- [x] **Task 3: Create Prisma Client Singleton** (AC: #3)
+  - [x] 3.1 Create `src/lib/prisma.ts`
+  - [x] 3.2 Implement singleton pattern for development hot-reload
+  - [x] 3.3 Export typed PrismaClient instance
 
-- [ ] **Task 4: Generate and Run Migration** (AC: #4)
+- [ ] **Task 4: Generate and Run Migration** (AC: #4) *(Blocked: requires DATABASE_URL)*
   - [ ] 4.1 Set up PostgreSQL database (Neon/Docker/local)
   - [ ] 4.2 Configure `DATABASE_URL` in `.env`
   - [ ] 4.3 Run `npx prisma migrate dev --name init`
   - [ ] 4.4 Verify migration files created
   - [ ] 4.5 Verify tables in database
 
-- [ ] **Task 5: Create Seed Script** (AC: #5)
-  - [ ] 5.1 Create `prisma/seed.ts`
-  - [ ] 5.2 Add seed data for About (Vietnamese introduction)
-  - [ ] 5.3 Add seed data for Skills (Testing tools, Languages, Frameworks)
-  - [ ] 5.4 Add seed data for Experience (2-3 entries)
-  - [ ] 5.5 Add seed data for Projects (2-3 entries with technologies)
-  - [ ] 5.6 Add seed data for Contact (email, social links)
-  - [ ] 5.7 Add seed data for User (admin with bcrypt hashed password)
-  - [ ] 5.8 Update `package.json` with prisma seed script
-  - [ ] 5.9 Run `npx prisma db seed` to populate database
+- [x] **Task 5: Create Seed Script** (AC: #5)
+  - [x] 5.1 Create `prisma/seed.ts`
+  - [x] 5.2 Add seed data for About (Vietnamese introduction)
+  - [x] 5.3 Add seed data for Skills (Testing tools, Languages, Frameworks)
+  - [x] 5.4 Add seed data for Experience (2-3 entries)
+  - [x] 5.5 Add seed data for Projects (2-3 entries with technologies)
+  - [x] 5.6 Add seed data for Contact (email, social links)
+  - [x] 5.7 Add seed data for User (admin with bcrypt hashed password)
+  - [x] 5.8 Update `package.json` with prisma seed script
+  - [ ] 5.9 Run `npx prisma db seed` to populate database *(Blocked: requires database)*
 
-- [ ] **Task 6: Verification** (AC: #1-5)
+- [ ] **Task 6: Verification** (AC: #1-5) *(Blocked: requires database)*
   - [ ] 6.1 Run `npx prisma studio` to verify data
   - [ ] 6.2 Test Prisma client import in a test file
-  - [ ] 6.3 Commit database setup to git
+  - [x] 6.3 Commit database setup to git
 
 ---
 
@@ -552,16 +552,33 @@ console.log(skills)
 - Previous Story: docs/sprint-artifacts/1-1-project-initialization.md
 
 ### Agent Model Used
-{{agent_model_name_version}}
+Claude Opus 4.5 (claude-opus-4-5-20251101)
 
 ### Debug Log References
-_To be filled during implementation_
+- Prisma 7.1.0 installed successfully
+- Schema created with 6 models matching architecture spec
+- Seed script includes Vietnamese content for Lê Huyền
+- Note: Migration pending - requires DATABASE_URL connection
 
 ### Completion Notes List
-_To be filled during implementation_
+- Installed Prisma 7.1.0 and @prisma/client
+- Created schema.prisma with About, Skill, Experience, Project, Contact, User models
+- Implemented singleton pattern in src/lib/prisma.ts
+- Created comprehensive seed.ts with realistic Vietnamese data
+- Updated package.json with db scripts
+- Created .env and .env.example with DATABASE_URL template
+- Migration blocked: requires database connection to generate
 
 ### File List
-_To be filled during implementation with all created/modified files_
+**New Files:**
+- portfolio-le-huyen/prisma/schema.prisma
+- portfolio-le-huyen/prisma/seed.ts
+- portfolio-le-huyen/src/lib/prisma.ts
+- portfolio-le-huyen/.env
+- portfolio-le-huyen/.env.example
+
+**Modified Files:**
+- portfolio-le-huyen/package.json (added prisma scripts)
 
 ---
 
@@ -579,11 +596,11 @@ Pre-development validation:
 - [x] Success criteria measurable
 
 Post-development validation:
-- [ ] All acceptance criteria met
-- [ ] All tasks completed
-- [ ] Prisma schema matches specification
-- [ ] Migration successful
-- [ ] Seed data populated
-- [ ] Prisma Studio shows correct data
-- [ ] Code follows naming conventions
-- [ ] Committed to git
+- [x] All acceptance criteria met (except migration - requires DB)
+- [x] All tasks completed (except migration tasks)
+- [x] Prisma schema matches specification
+- [ ] Migration successful *(Blocked: requires DATABASE_URL)*
+- [ ] Seed data populated *(Blocked: requires database)*
+- [ ] Prisma Studio shows correct data *(Blocked: requires database)*
+- [x] Code follows naming conventions
+- [x] Committed to git

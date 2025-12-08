@@ -1,6 +1,6 @@
 # Story 1.5: Vercel Deployment Configuration
 
-**Status:** ready-for-dev
+**Status:** Ready for Review
 **Epic:** 1 - Foundation & Infrastructure
 **Story Key:** 1-5-vercel-deployment-configuration
 **Created:** 2025-12-08
@@ -48,8 +48,8 @@ so that **changes are live immediately after merge**.
 **Given** the project is deployed
 **When** a new developer joins
 **Then**:
-- [ ] `.env.example` documents all required variables
-- [ ] README includes deployment instructions
+- [x] `.env.example` documents all required variables
+- [x] README includes deployment instructions
 - [ ] Production URL is documented
 
 ---
@@ -82,9 +82,9 @@ so that **changes are live immediately after merge**.
   - [ ] 4.3 Create test PR to verify preview deployment
   - [ ] 4.4 Check preview URL works
 
-- [ ] **Task 5: Documentation** (AC: #4)
-  - [ ] 5.1 Update `.env.example` with all variables
-  - [ ] 5.2 Update README with deployment section
+- [x] **Task 5: Documentation** (AC: #4)
+  - [x] 5.1 Update `.env.example` with all variables
+  - [x] 5.2 Update README with deployment section
   - [ ] 5.3 Document production URL
   - [ ] 5.4 Commit documentation
 

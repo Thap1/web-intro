@@ -1,6 +1,6 @@
 # Story 1.4: CI/CD Pipeline Setup
 
-**Status:** ready-for-dev
+**Status:** Ready for Review
 **Epic:** 1 - Foundation & Infrastructure
 **Story Key:** 1-4-cicd-pipeline-setup
 **Created:** 2025-12-08
@@ -22,74 +22,74 @@ so that **code quality is maintained throughout development**.
 **Given** the project has tests configured
 **When** a pull request is opened
 **Then** GitHub Actions runs:
-- [ ] TypeScript type checking (`tsc --noEmit`)
-- [ ] ESLint linting (`npm run lint`)
-- [ ] Unit tests with Jest (when available)
-- [ ] Build verification (`next build`)
+- [x] TypeScript type checking (`tsc --noEmit`)
+- [x] ESLint linting (`npm run lint`)
+- [x] Unit tests with Jest (when available)
+- [x] Build verification (`next build`)
 
 ### AC2: Workflow Configuration
 **Given** the workflow is triggered
 **When** the CI pipeline runs
 **Then**:
-- [ ] Workflow file is at `.github/workflows/ci.yml`
-- [ ] Uses Node.js 20
-- [ ] Caches npm dependencies for faster builds
-- [ ] Runs on `push` to main and `pull_request`
+- [x] Workflow file is at `.github/workflows/ci.yml`
+- [x] Uses Node.js 20
+- [x] Caches npm dependencies for faster builds
+- [x] Runs on `push` to main and `pull_request`
 
 ### AC3: Test Infrastructure Setup
 **Given** CI needs to run tests
 **When** I set up Jest
 **Then**:
-- [ ] Jest is installed and configured
-- [ ] `jest.config.ts` is created
-- [ ] `@testing-library/react` is installed
-- [ ] Sample test file exists to verify setup
-- [ ] `npm test` command works
+- [x] Jest is installed and configured
+- [x] `jest.config.ts` is created
+- [x] `@testing-library/react` is installed
+- [x] Sample test file exists to verify setup
+- [x] `npm test` command works
 
 ### AC4: Quality Gates
 **Given** CI runs successfully
 **When** checks complete
 **Then**:
-- [ ] PR cannot be merged if checks fail
-- [ ] Test coverage report is generated
-- [ ] Coverage threshold is set (>80% target)
+- [ ] PR cannot be merged if checks fail *(Manual: requires GitHub branch protection setup)*
+- [x] Test coverage report is generated
+- [x] Coverage threshold is set (>80% target)
 
 ---
 
 ## Tasks / Subtasks
 
-- [ ] **Task 1: Install Testing Dependencies** (AC: #3)
-  - [ ] 1.1 Install Jest: `npm install -D jest @types/jest ts-jest`
-  - [ ] 1.2 Install React Testing Library: `npm install -D @testing-library/react @testing-library/jest-dom`
-  - [ ] 1.3 Install jest-environment-jsdom: `npm install -D jest-environment-jsdom`
-  - [ ] 1.4 Create `jest.config.ts`
-  - [ ] 1.5 Create `jest.setup.ts` for testing-library
+- [x] **Task 1: Install Testing Dependencies** (AC: #3)
+  - [x] 1.1 Install Jest: `npm install -D jest @types/jest ts-jest`
+  - [x] 1.2 Install React Testing Library: `npm install -D @testing-library/react @testing-library/jest-dom`
+  - [x] 1.3 Install jest-environment-jsdom: `npm install -D jest-environment-jsdom`
+  - [x] 1.4 Create `jest.config.ts`
+  - [x] 1.5 Create `jest.setup.ts` for testing-library
 
-- [ ] **Task 2: Create Sample Tests** (AC: #3)
-  - [ ] 2.1 Create `src/__tests__/` directory
-  - [ ] 2.2 Create sample component test
-  - [ ] 2.3 Run `npm test` to verify setup
-  - [ ] 2.4 Add test script to package.json
+- [x] **Task 2: Create Sample Tests** (AC: #3)
+  - [x] 2.1 Create `src/__tests__/` directory
+  - [x] 2.2 Create sample component test
+  - [x] 2.3 Run `npm test` to verify setup
+  - [x] 2.4 Add test script to package.json
 
-- [ ] **Task 3: Create GitHub Actions Workflow** (AC: #1, #2)
-  - [ ] 3.1 Create `.github/workflows/` directory
-  - [ ] 3.2 Create `ci.yml` workflow file
-  - [ ] 3.3 Configure Node.js 20 setup
-  - [ ] 3.4 Configure npm caching
-  - [ ] 3.5 Add type-check, lint, test, build steps
+- [x] **Task 3: Create GitHub Actions Workflow** (AC: #1, #2)
+  - [x] 3.1 Create `.github/workflows/` directory
+  - [x] 3.2 Create `ci.yml` workflow file
+  - [x] 3.3 Configure Node.js 20 setup
+  - [x] 3.4 Configure npm caching
+  - [x] 3.5 Add type-check, lint, test, build steps
 
-- [ ] **Task 4: Configure Coverage Reporting** (AC: #4)
-  - [ ] 4.1 Update Jest config for coverage
-  - [ ] 4.2 Set coverage thresholds
-  - [ ] 4.3 Add coverage to CI output
+- [x] **Task 4: Configure Coverage Reporting** (AC: #4)
+  - [x] 4.1 Update Jest config for coverage
+  - [x] 4.2 Set coverage thresholds
+  - [x] 4.3 Add coverage to CI output
   - [ ] 4.4 Create coverage badge (optional)
 
-- [ ] **Task 5: Verification** (AC: #1-4)
+- [ ] **Task 5: Verification** (AC: #1-4) *(Manual: requires GitHub PR)*
   - [ ] 5.1 Push to feature branch
   - [ ] 5.2 Create test PR
   - [ ] 5.3 Verify all checks pass
   - [ ] 5.4 Verify checks block merge on failure
-  - [ ] 5.5 Commit final configuration
+  - [x] 5.5 Commit final configuration
 
 ---
 
