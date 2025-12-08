@@ -1,0 +1,299 @@
+# Story 5.4: Test Coverage Badge Display
+
+**Status:** ready-for-dev
+**Epic:** 5 - Media & Quality Features
+**Story Key:** 5-4-test-coverage-badge-display
+**Created:** 2025-12-08
+
+---
+
+## Story
+
+As a **visitor**,
+I want to **see the test coverage percentage**,
+so that **I know the code quality is high**.
+
+---
+
+## Acceptance Criteria
+
+### AC1: Coverage Badge Display
+**Given** I view the portfolio
+**When** I look at the hero section or footer
+**Then**:
+- [ ] Test coverage badge visible
+- [ ] Shows percentage (e.g., "85% Coverage")
+- [ ] Color indicates quality (green >80%, amber 60-80%, red <60%)
+
+### AC2: Dynamic Coverage Value
+**Given** the coverage badge
+**When** tests are run in CI/CD
+**Then**:
+- [ ] Badge updates automatically
+- [ ] Reflects actual coverage from Jest
+- [ ] No manual updates needed
+
+### AC3: Badge Styling
+**Given** the coverage badge
+**When** displayed on portfolio
+**Then**:
+- [ ] Matches dark theme design
+- [ ] Uses emerald for passing (>80%)
+- [ ] Professional appearance
+
+### AC4: Link to Details (Optional)
+**Given** I click the coverage badge
+**When** the action completes
+**Then**:
+- [ ] Opens link to coverage report or GitHub Actions
+
+---
+
+## Tasks / Subtasks
+
+- [ ] **Task 1: Configure Jest Coverage**
+  - [ ] 1.1 Update jest.config.ts with coverage thresholds
+  - [ ] 1.2 Configure coverage reporters
+  - [ ] 1.3 Generate coverage badge JSON
+
+- [ ] **Task 2: Create Coverage Badge Component**
+  - [ ] 2.1 Create `src/components/portfolio/TestCoverageBadge.tsx`
+  - [ ] 2.2 Style with theme colors
+  - [ ] 2.3 Add percentage display
+
+- [ ] **Task 3: Set Up Coverage Reporting**
+  - [ ] 3.1 Configure GitHub Actions to save coverage
+  - [ ] 3.2 Use coverage badge service OR generate static badge
+  - [ ] 3.3 Update badge on each CI run
+
+- [ ] **Task 4: Display on Portfolio**
+  - [ ] 4.1 Add badge to HeroSection
+  - [ ] 4.2 Add badge to Footer (optional)
+
+- [ ] **Task 5: Testing**
+  - [ ] 5.1 Test badge renders correctly
+  - [ ] 5.2 Test color states
+
+---
+
+## Dev Notes
+
+### Implementation Approaches
+
+**Option A: Static Badge (Simple)**
+- Generate badge SVG/image during CI
+- Commit to repo or upload to storage
+- Display static image
+
+**Option B: Dynamic Badge (Recommended)**
+- Use shields.io with coverage data
+- Store coverage % in public file or API
+- Badge fetches live data
+
+**Option C: Codecov/Coveralls**
+- Third-party service
+- Automatic badge generation
+- Detailed reports
+
+### Implementation Code
+
+**Step 1: Configure Jest Coverage - `jest.config.ts`:**
+```typescript
+import type { Config } from 'jest'
+import nextJest from 'next/jest.js'
+
+const createJestConfig = nextJest({
+  dir: './',
+})
+
+const config: Config = {
+  coverageProvider: 'v8',
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+
+  // Coverage configuration
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx,ts,tsx}',
+    '!src/**/*.d.ts',
+    '!src/**/index.ts',
+    '!src/app/api/**/*', // Exclude API routes for now
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 80,
+      functions: 80,
+      lines: 80,
+      statements: 80,
+    },
+  },
+  coverageReporters: ['text', 'lcov', 'json-summary'],
+}
+
+export default createJestConfig(config)
+```
+
+**Step 2: Create Coverage Badge Component:**
+```typescript
+// src/components/portfolio/TestCoverageBadge.tsx
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { CheckCircle2 } from "lucide-react"
+
+interface TestCoverageBadgeProps {
+  percentage: number
+  className?: string
+  showIcon?: boolean
+  link?: string
+}
+
+export function TestCoverageBadge({
+  percentage,
+  className,
+  showIcon = true,
+  link,
+}: TestCoverageBadgeProps) {
+  const getColor = (pct: number) => {
+    if (pct >= 80) return "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+    if (pct >= 60) return "bg-amber-500/10 text-amber-500 border-amber-500/20"
+    return "bg-red-500/10 text-red-500 border-red-500/20"
+  }
+
+  const badge = (
+    <Badge
+      variant="outline"
+      className={cn(
+        "gap-1.5 px-3 py-1",
+        getColor(percentage),
+        className
+      )}
+    >
+      {showIcon && <CheckCircle2 className="h-3.5 w-3.5" />}
+      <span className="font-mono font-medium">{percentage}%</span>
+      <span className="text-xs opacity-75">Coverage</span>
+    </Badge>
+  )
+
+  if (link) {
+    return (
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block hover:opacity-80 transition-opacity"
+      >
+        {badge}
+      </a>
+    )
+  }
+
+  return badge
+}
+```
+
+**Step 3: Create Coverage Data Fetcher (Option B):**
+```typescript
+// src/lib/coverage.ts
+
+// Option 1: Read from public JSON file
+export async function getCoveragePercentage(): Promise<number> {
+  try {
+    // This file would be generated by CI and committed/uploaded
+    const res = await fetch('/coverage-summary.json')
+    const data = await res.json()
+    return Math.round(data.total.lines.pct)
+  } catch {
+    return 0 // Default if not available
+  }
+}
+
+// Option 2: Use environment variable set during build
+export function getCoverageFromEnv(): number {
+  return Number(process.env.NEXT_PUBLIC_COVERAGE_PCT) || 0
+}
+```
+
+**Step 4: Update CI to Generate Coverage:**
+```yaml
+# .github/workflows/ci.yml
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: portfolio-le-huyen/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: portfolio-le-huyen
+
+      - name: Run tests with coverage
+        run: npm test -- --coverage --coverageReporters=json-summary
+        working-directory: portfolio-le-huyen
+
+      - name: Extract coverage percentage
+        id: coverage
+        run: |
+          COVERAGE=$(cat portfolio-le-huyen/coverage/coverage-summary.json | jq '.total.lines.pct')
+          echo "percentage=$COVERAGE" >> $GITHUB_OUTPUT
+
+      - name: Update coverage badge
+        # Option: Use dynamic badge or commit coverage file
+        run: |
+          echo '{"coverage": ${{ steps.coverage.outputs.percentage }}}' > portfolio-le-huyen/public/coverage.json
+```
+
+**Step 5: Display in HeroSection:**
+```typescript
+// In HeroSection.tsx
+import { TestCoverageBadge } from "./TestCoverageBadge"
+
+// In the hero badges section
+<div className="flex gap-2">
+  <TestCoverageBadge
+    percentage={85} // Or fetch dynamically
+    link="https://github.com/user/repo/actions"
+  />
+  {/* Other badges */}
+</div>
+```
+
+### shields.io Badge Alternative
+
+If using shields.io:
+```tsx
+// Simple image badge
+<img
+  src="https://img.shields.io/badge/coverage-85%25-brightgreen"
+  alt="Test Coverage"
+/>
+
+// Or with dynamic endpoint
+<img
+  src="https://img.shields.io/endpoint?url=https://your-site.com/coverage-badge.json"
+  alt="Test Coverage"
+/>
+```
+
+---
+
+## References
+- [Source: docs/prd.md#FR39]
+- [Source: docs/ux-design-specification.md#Trust Signal Display]
+- [Jest Coverage](https://jestjs.io/docs/configuration#collectcoveragefrom-array)
+
+---
+
+## Change Log
+| Date | Change | Author |
+|------|--------|--------|
+| 2025-12-08 | Story created | Claude Opus 4.5 |

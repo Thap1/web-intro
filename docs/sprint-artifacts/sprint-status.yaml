@@ -82,10 +82,10 @@ development_status:
   # ========================================
   # Epic 5: Media & Quality Features
   # ========================================
-  epic-5: backlog
-  5-1-image-upload-component: backlog
-  5-2-image-management-deletion: backlog
-  5-3-automatic-image-optimization: backlog
-  5-4-test-coverage-badge-display: backlog
-  5-5-cicd-status-documentation-links: backlog
+  epic-5: in-progress
+  5-1-image-upload-component: review
+  5-2-image-management-deletion: review
+  5-3-automatic-image-optimization: review
+  5-4-test-coverage-badge-display: review
+  5-5-cicd-status-documentation-links: review
   epic-5-retrospective: optional

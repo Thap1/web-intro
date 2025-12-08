@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Github, Linkedin, Mail } from "lucide-react"
+import { TrustBadges } from "./TrustBadges"
 
 export function HeroSection() {
   return (
@@ -36,16 +37,12 @@ export function HeroSection() {
 
             {/* Trust Badges */}
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mb-8">
-              <Badge variant="outline" className="text-sm py-1 px-3">
-                <span className="inline-block w-2 h-2 rounded-full bg-accent mr-2"></span>
-                Test Coverage &gt;80%
-              </Badge>
-              <Badge variant="outline" className="text-sm py-1 px-3">
-                Playwright Expert
-              </Badge>
-              <Badge variant="outline" className="text-sm py-1 px-3">
-                CI/CD Automation
-              </Badge>
+              <TrustBadges
+                coveragePercentage={100}
+                ciStatus="passing"
+                githubUrl="https://github.com/lehuyen/portfolio-le-huyen"
+                actionsUrl="https://github.com/lehuyen/portfolio-le-huyen/actions"
+              />
             </div>
 
             {/* CTA Buttons */}
