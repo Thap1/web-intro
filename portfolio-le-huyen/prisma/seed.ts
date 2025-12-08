@@ -160,13 +160,13 @@ Integrate JMeter results với Grafana visualization, alerting cho performance r
   })
   console.log('✅ Contact created')
 
-  // Admin User (password: Admin@123)
-  const hashedPassword = await bcrypt.hash('Admin@123', 10)
+  // Admin User (email: admin, password: admin)
+  const hashedPassword = await bcrypt.hash('admin', 10)
   await prisma.user.create({
     data: {
-      email: 'admin@portfolio-lehuyen.com',
+      email: 'admin',
       password: hashedPassword,
-      name: 'Lê Huyền'
+      name: 'Admin'
     }
   })
   console.log('✅ Admin user created')
